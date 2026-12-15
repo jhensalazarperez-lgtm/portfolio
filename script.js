@@ -61,6 +61,24 @@ lightbox.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') showShot(current + 1);
 });
 
+// ---------- Gallery: no gaps in the last row ----------
+const gallery = document.querySelector('.gallery');
+
+function fillGalleryRow() {
+  const tiles = Array.from(gallery.children);
+  const cols = getComputedStyle(gallery).gridTemplateColumns.split(' ').length;
+  tiles.forEach((t) => { t.style.gridColumn = ''; });
+  const cells = tiles.reduce((n, t) => n + (t.classList.contains('shot-wide') ? 2 : 1), 0);
+  const leftover = cells % cols;
+  const last = tiles[tiles.length - 1];
+  if (leftover !== 0 && !last.classList.contains('shot-wide')) {
+    last.style.gridColumn = 'span ' + (cols - leftover + 1);
+  }
+}
+
+fillGalleryRow();
+window.addEventListener('resize', fillGalleryRow);
+
 // ---------- Contact form ----------
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
